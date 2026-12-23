@@ -16,4 +16,9 @@ export default defineConfig({
       cert: fs.readFileSync(path.resolve(import.meta.dirname, "../certs/cert.pem")),
     },
   },
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "./src"),
+    },
+  },
 });
