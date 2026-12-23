@@ -1,2 +1,105 @@
-# KHông tải code cũ lên.
+# ==========================================================
+# HỆ ĐIỀU HÀNH & TRÌNH SOẠN THẢO (áp dụng toàn dự án)
+# ==========================================================
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.history/
+
+# ==========================================================
+# FILE LOG & TẠM
+# ==========================================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+.cache/
 Old_Source/
+Archive/
+# ==========================================================
+# BIẾN MÔI TRƯỜNG (Environment variables)
+# ==========================================================
+# Bỏ qua tất cả .env nhưng GIỮ .env.example để commit làm template
+.env
+.env.*
+!.env.example
+
+# ==========================================================
+# CHỨNG CHỈ SSL/TLS (RẤT QUAN TRỌNG - KHÔNG COMMIT!)
+# ==========================================================
+/WEBSITE/certs/
+
+# ==========================================================
+#  BACKEND (Python - FastAPI)
+# ==========================================================
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual env
+*venv/
+
+# Python build/dist
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# FastAPI / Uvicorn / logs runtime
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================================
+# FRONTEND (React + Vite)
+# ==========================================================
+# Dependencies
+*node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+dist-ssr/
+*.local
+
+# Vite cache
+.vite/
+.cache/
+
+# Testing
+coverage/
+.nyc_output/
+
+# ESLint cache
+.eslintcache
+
+# Lưu ý: package-lock.json KHÔNG được ignore vì cần commit
