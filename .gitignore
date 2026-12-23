@@ -29,7 +29,7 @@ pnpm-debug.log*
 *.temp
 .cache/
 Old_Source/
-
+Archive/
 # ==========================================================
 # BIẾN MÔI TRƯỜNG (Environment variables)
 # ==========================================================

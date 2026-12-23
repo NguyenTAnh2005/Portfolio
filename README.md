@@ -24,8 +24,8 @@
 
 Danh sách các thư viện nổi bật được tách riêng thành từng file:
 
-- 📄 [Thư viện Frontend](./DOCS/Frontend-Libraries.md)
-- 📄 [Thư viện Backend](./DOCS/Backend-Libraries.md)
+- 📄 [Thư viện Frontend](./WEBSITE/FRONTEND/README.md)
+- 📄 [Thư viện Backend](./WEBSITE/BACKEND/README.md)
 
 ---
 
