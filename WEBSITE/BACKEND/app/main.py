@@ -6,15 +6,30 @@ from sqlalchemy import text
 from app.schemas.response import AppResponse
 from app.core.exception import AppException, register_handler
 
+from app.core.app_config import AppSetting
+from fastapi.middleware.cors import CORSMiddleware
+
 
 app = FastAPI()
+
+origins = [
+    AppSetting.FE_URL,
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,  # Chỉ cho phép origins được gọi API
+    allow_methods=["*"],    # Cho phép tất cả HTTP methods:
+    allow_headers=["*"],    # Cho phép tất cả headers: Content-Type, Authorization,...
+    allow_credentials=True  # Cho phép gửi thông tin xác thực như cookie, token, Authorization header
+)
 
 
 @app.get("/")
 def welcome():
   return AppResponse(message=f"👋 Chào mừng đến với Backend!")
 
-@app.get("/health")
+@app.get("/api/health")
 def check_health(db: Session = Depends(get_db)):
     try:
         db.execute(text("SELECT 1"))
