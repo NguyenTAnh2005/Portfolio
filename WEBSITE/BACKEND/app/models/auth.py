@@ -22,7 +22,7 @@ class RefreshToken(Base):
     __tablename__= "refresh_token"
     # id, user_id, token_hash, expires_at, created_at, revoked
     id: Mapped[int] = mapped_column(primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("account.id", ondelete="CASCADE"), index=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("account.id", ondelete="CASCADE"), index=True)
     token_hash: Mapped[str] = mapped_column(String, nullable=False, index=True)
     expires_at: Mapped[datetime]= mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime]= mapped_column(DateTime(timezone=True), server_default=func.now())

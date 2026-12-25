@@ -105,4 +105,4 @@ def run_downgrade():
     op.execute("DELETE FROM TIMELINE;")
     op.execute("DELETE FROM PROJECT;")
     op.execute("DELETE FROM ACHIEVEMENT;")
-    op.execute("DELETE FROM SYSTEM_CONFIG;")
+    op.execute("DELETE FROM CONFIG;")
