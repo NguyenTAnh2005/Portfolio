@@ -51,6 +51,7 @@ Tài liệu liệt kê các thư viện chính được sử dụng trong dự �
 
 - **PyJWT** — Tạo và xác thực JSON Web Token (JWT) — dùng cho cơ chế xác thực stateless trong API.
 - **argon2-cffi** — Hỗ trợ thuật toán mã hóa và bảo vệ mật khẩu bằng Argon2 — hiện được xem là tiêu chuẩn an toàn nhất cho việc hash mật khẩu.
+- **pwdlib** — Thư viện hash mật khẩu hiện đại cho Python, ra đời nhằm thay thế `passlib`. Hỗ trợ các thuật toán an toàn như Argon2 và Bcrypt.
 
 </details>
 
