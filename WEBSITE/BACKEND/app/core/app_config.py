@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_TTL_DAYS: int = 3
     # Biến refresh token lưu trên Cookie
     REFRESH_TOKEN_KEY_COOKIE : str = "refresh_token"
+    COOKIE_SECURE: str
     
     FIRST_EMAIL:str
     FIRST_PASSWORD: str
