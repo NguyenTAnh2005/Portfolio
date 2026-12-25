@@ -1,6 +1,7 @@
 import secrets
 import hashlib
 from datetime import datetime, timedelta, timezone
+from app.schemas.refresh_token import TokenCreated
 
 
 def hash(token_raw:str):
@@ -24,8 +25,8 @@ def create(expires_delta_day:timedelta):
 
     expire_time = datetime.now(timezone.utc) + expires_delta_day
 
-    return {
-        "raw":raw,
-        "hashed": hashed,
-        "expire": expire_time
-    }
+    return TokenCreated(
+        raw= raw,
+        hashed=hashed,
+        expires_at=expire_time
+    )

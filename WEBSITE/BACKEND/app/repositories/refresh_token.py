@@ -10,7 +10,6 @@ from datetime import datetime, timezone
 
 from app.models.auth import RefreshToken
 from app.schemas import refresh_token as SchemasToken
-from app.error import refresh_token as RefreshTokenError
 
 
 def create(db: Session, create_data: SchemasToken.Create):

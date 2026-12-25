@@ -16,8 +16,20 @@ class Response(BaseModel):
 
 
 class Create(BaseModel):
+    """
+    Tạo đối tượng refresh token mới.
+    """
     account_id: int
     token_hash: str
+    expires_at: datetime
+
+
+class TokenCreated(BaseModel):
+    """
+    Tạo mới refresh token bên security/refresh_token.py
+    """
+    raw: str
+    hashed: str
     expires_at: datetime
 
 

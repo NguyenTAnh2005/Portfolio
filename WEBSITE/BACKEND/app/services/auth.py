@@ -64,15 +64,15 @@ def login(db: Session,email: EmailStr, password: str):
     refresh_token_db = SchemasRefreshToken.Create(
         account_id= db_account.id,
         # BỔ SUNG SCHEMAS 
-        token_hash= new_refresh_token["hashed"],
-        expires_at= new_refresh_token["expire"]
+        token_hash= new_refresh_token.hashed,
+        expires_at= new_refresh_token.expires_at
     )
     RefreshTokenRepo.create(db= db, create_data=refresh_token_db)
 
     # Trả về cho router
     return SchemasAuth.AuthData(
         access_token= new_access_token,
-        refresh_token=new_refresh_token["raw"],
+        refresh_token=new_refresh_token.raw,
         expires_in= int(expires_day.total_seconds()),  # Max age của cookie quy định int
         account= SchemasAccount.Response.model_validate(db_account)
     )
