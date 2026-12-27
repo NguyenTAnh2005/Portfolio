@@ -12,4 +12,4 @@ NOT_ADMIN = AppException(
     error_code= "NOT_ADMIN",
     message=f" Chức năng đăng nhập hiện tại chỉ dành cho các tài khoản Admin!"
 )
-    
+

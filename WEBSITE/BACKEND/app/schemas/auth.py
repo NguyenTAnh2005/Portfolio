@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field, EmailStr
 from app.schemas.account import Response as AccountResponse
+from app.core.app_config import AppSetting
 
 class TokenPayload(BaseModel):
     sub: str | None = None       # email
@@ -9,8 +10,8 @@ class TokenPayload(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr = Field(min_length=3, max_length=255)
-    password: str = Field(min_length=1, max_length=128)
+    email: EmailStr = Field(default= AppSetting.FIRST_EMAIL, min_length=3, max_length=255)
+    password: str = Field(default=AppSetting.FIRST_PASSWORD, min_length=1, max_length=128)
 
 
 

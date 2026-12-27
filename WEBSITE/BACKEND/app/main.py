@@ -12,6 +12,7 @@ from app.routers import auth
 
 
 app = FastAPI()
+register_handler(app)
 
 origins = [
     AppSetting.FE_URL,
