@@ -8,4 +8,10 @@ def hash(plain_password: str) -> str:
     return _password_hasher.hash(plain_password)
 
 
+def verify(plain_password: str, hashed_password: str) -> bool:
+    """Kiểm tra mật khẩu có khớp với hash đã lưu hay không."""
+    return _password_hasher.verify(
+        password=plain_password,
+        hash=hashed_password,
+    )
 

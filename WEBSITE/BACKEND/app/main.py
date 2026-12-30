@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Depends, status
-from app.core.database import get_db
+from app.dependencies.db import get_db
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -8,9 +8,11 @@ from app.core.exception import AppException, register_handler
 
 from app.core.app_config import AppSetting
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers import auth
 
 
 app = FastAPI()
+register_handler(app)
 
 origins = [
     AppSetting.FE_URL,
@@ -24,6 +26,9 @@ app.add_middleware(
     allow_credentials=True  # Cho phép gửi thông tin xác thực như cookie, token, Authorization header
 )
 
+app.include_router(
+    auth.router,
+)
 
 @app.get("/")
 def welcome():

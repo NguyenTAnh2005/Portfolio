@@ -29,8 +29,13 @@ class AppException(Exception):
                 self.error_code = error_code.value
             self.error_code = error_code
 
-        if status_code is not None and isinstance(status_code, Enum):
-            self.status_code = status_code.value 
+        if status_code is not None:
+            if isinstance(status_code, Enum):
+                """
+                Nếu là enum thì lấy value của enum, còn lại thì gán thẳng (int)
+                """
+                self.status_code = status_code.value
+            self.status_code = status_code
 
         # Cho class cha là Exception có sẵn của Python thông tin về lỗi
         super().__init__(self.message)
