@@ -17,13 +17,13 @@ class LoginRequest(BaseModel):
 
 class BaseAuth(BaseModel):
     access_token: str
-    expires_in: int     # Sẽ hết hạn trong mấy giây ( COOKIE đếm ngược)
     account: AccountResponse
 
 class AuthData(BaseAuth):
     """
     Khung dữ liệu service trả về login và refresh access mới
     """
+    expires_in: int     # Sẽ hết hạn trong mấy giây ( COOKIE đếm ngược)
     refresh_token: str
 
 

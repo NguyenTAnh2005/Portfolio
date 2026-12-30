@@ -45,7 +45,6 @@ def login(
         message= f"🎉 Bạn đã đăng nhập thành công.",
         data=LoginResponse(
             access_token=result.access_token,
-            expires_in= result.expires_in,
             account= result.account
         )
     )
